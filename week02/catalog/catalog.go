@@ -47,6 +47,15 @@ func (c *Catalog) FindByID(id int) (Book, error) {
 	return c.books[i], nil
 }
 
+func (c *Catalog) Rename(id int, title string) error {
+	i, ok := c.byID[id]
+	if !ok {
+		return fmt.Errorf("rename %d: %w", id, ErrNotFound)
+	}
+	c.books[i].Title = title
+	return nil
+}
+
 func (c *Catalog) Len() int {
 	return len(c.books)
 }
