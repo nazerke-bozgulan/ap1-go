@@ -1,0 +1,3 @@
+# Week 2: Book Catalog
+
+The catalog keeps books in a slice because a slice remembers the order in which the books were added, so All() can list them in that order. It also has a map, because finding a book by ID in a slice means checking every element, while a map finds it in one step. The map is also used in Add to check quickly whether an ID already exists, so duplicate IDs are rejected. The map stores the position of a book (map[int]int) and not a copy of the book (map[int]Book), so every book exists only once in the slice and the two structures can never disagree. The fields are lower-case, so other packages can use the catalog only through its methods.
